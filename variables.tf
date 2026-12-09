@@ -6,12 +6,17 @@ Required:
 Optional:
     - region
     - validation_record_fqdns
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
     certificate_arn         = string
     region                  = optional(string)
     validation_record_fqdns = optional(set(string))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
